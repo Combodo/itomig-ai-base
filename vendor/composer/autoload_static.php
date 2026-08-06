@@ -275,6 +275,7 @@ class ComposerStaticInitdf7ec70b2d744da1ced5beefd2c76634
         'Itomig\\iTop\\Extension\\AIBase\\Contracts\\iAIContextAwareToolProvider' => __DIR__ . '/../..' . '/src/Contracts/iAIContextAwareToolProvider.php',
         'Itomig\\iTop\\Extension\\AIBase\\Contracts\\iAIGuardrail' => __DIR__ . '/../..' . '/src/Contracts/iAIGuardrail.php',
         'Itomig\\iTop\\Extension\\AIBase\\Contracts\\iAIToolProvider' => __DIR__ . '/../..' . '/src/Contracts/iAIToolProvider.php',
+        'Itomig\\iTop\\Extension\\AIBase\\Contracts\\iAIVisionEngine' => __DIR__ . '/../..' . '/src/Contracts/iAIVisionEngine.php',
         'Itomig\\iTop\\Extension\\AIBase\\Engine\\AnthropicAIEngine' => __DIR__ . '/../..' . '/src/Engine/AnthropicAIEngine.php',
         'Itomig\\iTop\\Extension\\AIBase\\Engine\\Embedding\\GenericEmbeddingEngine' => __DIR__ . '/../..' . '/src/Engine/Embedding/GenericEmbeddingEngine.php',
         'Itomig\\iTop\\Extension\\AIBase\\Engine\\Embedding\\OpenAICompatibleGenerator' => __DIR__ . '/../..' . '/src/Engine/Embedding/OpenAICompatibleGenerator.php',
