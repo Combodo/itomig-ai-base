@@ -27,6 +27,7 @@ use Itomig\iTop\Extension\AIBase\Contracts\iAIVisionEngine;
 use GuzzleHttp\Exception\ConnectException;
 use Itomig\iTop\Extension\AIBase\Exception\AIConfigurationException;
 use Itomig\iTop\Extension\AIBase\Exception\AINetworkException;
+use Itomig\iTop\Extension\AIBase\Exception\AIInvalidImageException;
 use LLPhant\AnthropicConfig;
 use LLPhant\Chat\Anthropic\AnthropicImage;
 use LLPhant\Chat\Anthropic\AnthropicImageType;
@@ -49,10 +50,10 @@ class AnthropicAIEngine extends GenericAIEngine implements iAIEngineInterface, i
 	/**
 	 * @inheritDoc
 	 */
-	public function __construct(string $url, string $apiKey, string $model, array $aModelOptions = [], int $iMaxTokens = 4096)
+	public function __construct(string $url, string $apiKey, string $model,bool $supportsVision ,array $aModelOptions = [], int $iMaxTokens = 4096)
 	{
 		$this->iMaxTokens = $iMaxTokens;
-		parent::__construct($url, $apiKey, $model, $aModelOptions);
+		parent::__construct($url, $apiKey, $model, $supportsVision , $aModelOptions);
 	}
 
 	/**
@@ -81,6 +82,7 @@ class AnthropicAIEngine extends GenericAIEngine implements iAIEngineInterface, i
 		$url = self::ToBaseUrl($configuration['url'] ?? self::DEFAULT_BASE_URL);
 		$model = $configuration['model'] ?? 'claude-3-5-sonnet-latest';
 		$apiKey = $configuration['api_key'] ?? '';
+		$supportsVision = self::GetConfiguredVisionSupport($configuration);
 		$aModelOptions = self::ReadModelOptions($configuration);
 
 		// The Anthropic API takes max_tokens as a first-class request field with
@@ -94,7 +96,7 @@ class AnthropicAIEngine extends GenericAIEngine implements iAIEngineInterface, i
 			);
 		}
 
-		return new self($url, $apiKey, $model, $aModelOptions, (int) $iMaxTokens);
+		return new self($url, $apiKey, $model, $supportsVision ,$aModelOptions, (int) $iMaxTokens);
 	}
 
 	/**
@@ -112,7 +114,6 @@ class AnthropicAIEngine extends GenericAIEngine implements iAIEngineInterface, i
 		}
 		return $sUrl;
 	}
-
 	/**
 	 * Ask Anthropic AI a question, retrieve the answer and return it in text form
 	 *
@@ -160,32 +161,22 @@ class AnthropicAIEngine extends GenericAIEngine implements iAIEngineInterface, i
 
 	public function CreateVisionMessage(string $sContent, array $aImages): Message
 	{
+		$aImages = $this->NormalizeVisionImages($aImages);
 		$aAnthropicImages = [];
 
 		foreach ($aImages as $aImage) {
-			if (!is_array($aImage)) {
-				continue;
-			}
-
-			$sData = trim((string) ($aImage['data'] ?? ''));
-			$sMediaType = trim((string) ($aImage['media_type'] ?? ''));
-
-			if ($sData === '' || $sMediaType === '') {
-				continue;
-			}
-
 			try {
 				$aAnthropicImages[] = new AnthropicImage(
-					AnthropicImageType::from($sMediaType),
-					$sData
+					AnthropicImageType::from($aImage['media_type']),
+					$aImage['data']
 				);
 			} catch (\ValueError|\InvalidArgumentException $e) {
-				continue;
+				throw new AIInvalidImageException(
+					'Unable to construct the Anthropic image payload.',
+					0,
+					$e
+				);
 			}
-		}
-
-		if ($aAnthropicImages === []) {
-			return Message::user($sContent);
 		}
 
 		return new AnthropicVisionMessage(
