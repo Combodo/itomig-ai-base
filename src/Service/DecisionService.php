@@ -15,7 +15,7 @@ use LLPhant\Classification\ChoiceAnswer;
 use LLPhant\Classification\NoulAnswer;
 use LLPhant\Classification\ScoreAnswer;
 
-class DecisionService
+class DecisionService implements iAIBaseServiceInterface
 {
 	private iAIDecisionEngineInterface $oDecisionEngine;
 
