@@ -172,6 +172,7 @@ return array(
     'Itomig\\iTop\\Extension\\AIBase\\Service\\DecisionType\\ScoreDecisionTypeHandler' => $baseDir . '/src/Service/DecisionType/ScoreDecisionTypeHandler.php',
     'Itomig\\iTop\\Extension\\AIBase\\Service\\DecisionType\\iAIDecisionTypeHandlerInterface' => $baseDir . '/src/Service/DecisionType/iAIDecisionTypeHandlerInterface.php',
     'Itomig\\iTop\\Extension\\AIBase\\Service\\EmbeddingService' => $baseDir . '/src/Service/EmbeddingService.php',
+    'Itomig\\iTop\\Extension\\AIBase\\Service\\iAIBaseServiceInterface' => $baseDir . '/src/Service/iAIBaseServiceInterface.php',
     'LLPhant\\AIConfig' => $vendorDir . '/theodo-group/llphant/src/AIConfig.php',
     'LLPhant\\AnthropicConfig' => $vendorDir . '/theodo-group/llphant/src/AnthropicConfig.php',
     'LLPhant\\AtlasCloudConfig' => $vendorDir . '/theodo-group/llphant/src/AtlasCloudConfig.php',

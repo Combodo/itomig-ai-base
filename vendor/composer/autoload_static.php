@@ -314,6 +314,7 @@ class ComposerStaticInitdf7ec70b2d744da1ced5beefd2c76634
         'Itomig\\iTop\\Extension\\AIBase\\Service\\DecisionType\\ScoreDecisionTypeHandler' => __DIR__ . '/../..' . '/src/Service/DecisionType/ScoreDecisionTypeHandler.php',
         'Itomig\\iTop\\Extension\\AIBase\\Service\\DecisionType\\iAIDecisionTypeHandlerInterface' => __DIR__ . '/../..' . '/src/Service/DecisionType/iAIDecisionTypeHandlerInterface.php',
         'Itomig\\iTop\\Extension\\AIBase\\Service\\EmbeddingService' => __DIR__ . '/../..' . '/src/Service/EmbeddingService.php',
+        'Itomig\\iTop\\Extension\\AIBase\\Service\\iAIBaseServiceInterface' => __DIR__ . '/../..' . '/src/Service/iAIBaseServiceInterface.php',
         'LLPhant\\AIConfig' => __DIR__ . '/..' . '/theodo-group/llphant/src/AIConfig.php',
         'LLPhant\\AnthropicConfig' => __DIR__ . '/..' . '/theodo-group/llphant/src/AnthropicConfig.php',
         'LLPhant\\AtlasCloudConfig' => __DIR__ . '/..' . '/theodo-group/llphant/src/AtlasCloudConfig.php',
